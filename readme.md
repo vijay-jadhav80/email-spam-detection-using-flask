@@ -1,78 +1,143 @@
-Email Spam Detection Project
+Email Spam Detection using Machine Learning
 
-Project Overview
+ Project Overview
 
-This project focuses on detecting whether an email/message is **Spam** or **Ham (Not Spam)** using data preprocessing and visualization techniques in Python.
+This project builds a Machine Learning model to classify SMS/Email messages as:
 
-The dataset contains labeled SMS messages classified as spam or ham.
+- Spam (1)
+- Ham (0)
+
+The project covers the complete ML workflow from data cleaning to model evaluation.
 
 ---
 
-Dataset Information
+Dataset
 
-- File Name: `spam.csv`
+- File: spam.csv
 - Encoding: ISO-8859-1
-- Columns:
-  - v1 → Category (Spam / Ham)
+- Original Columns:
+  - v1 → Category
   - v2 → Message
-  - Unnamed columns (dropped during preprocessing)
 
 ---
 
-Libraries Used
+Technologies & Libraries Used
 
-- numpy
-- pandas
-- matplotlib
-- seaborn
-- wordcloud
+- Python
+- NumPy
+- Pandas
+- Matplotlib
+- Seaborn
+- WordCloud
+- Scikit-learn
 
 ---
 
- Steps Performed
+ Project Workflow
 
- Data Loading
-- Loaded dataset using Pandas
-- Checked shape, info, and description
+Data Exploration
+- Checked dataset shape and structure
+- Checked null values
+- Identified duplicate records
+- Analyzed unique values
 
-Data Cleaning
+Data Cleaning & Preprocessing
 - Renamed columns:
   - v1 → Category
   - v2 → Message
 - Removed unnecessary columns
-- Checked and counted duplicate values
-- Checked null values
-
- Feature Engineering
-- Created new column:
-  - Spam → 1 (Spam)
-  - Spam → 0 (Ham)
-
-Data Visualization
-- Pie chart showing spam vs ham distribution
-- Generated WordCloud for most used words in messages
+- Created new binary column:
+  - Spam = 1
+  - Ham = 0
 
 ---
 
-Insights
-
-- Majority of messages are Ham.
-- Spam messages contain frequently repeated promotional keywords.
-- WordCloud visualization helps understand common spam patterns.
+Exploratory Data Analysis (EDA)
+- Pie chart showing Spam vs Ham distribution
+- WordCloud visualization of most frequent words
 
 ---
 
- Visualizations
+ Train-Test Split
 
-- Spam vs Ham Distribution Pie Chart
-- WordCloud of Most Used Words
+- 75% Training Data
+- 25% Testing Data
+- Random State = 42
 
 ---
 
-Future Improvements
+ Model Building (Pipeline)
 
-- Text preprocessing (Stopwords removal, Lemmatization)
-- TF-IDF Vectorization
-- Train ML models (Naive Bayes, Logistic Regression)
-- Model evaluation (Accuracy, Precision, Recall, F1 Score)
+The model pipeline includes:
+
+- CountVectorizer → Converts text into numerical features
+- Multinomial Naive Bayes → Classification model
+
+Example:
+
+Pipeline([
+    ("vectorizer", CountVectorizer()),
+    ("naive_bayes", MultinomialNB())
+])
+
+---
+
+Custom Model Evaluation Function
+
+The evaluation function calculates:
+
+- ROC AUC Score (Train & Test)
+- ROC Curve
+- Confusion Matrix
+- Classification Report
+- Precision
+- Recall
+- F1 Score
+- Accuracy
+
+This helps compare training and testing performance to detect overfitting.
+
+---
+
+Model Evaluation Metrics
+
+The model was evaluated using:
+
+- Accuracy
+- Precision
+- Recall
+- F1 Score
+- ROC-AUC Score
+
+Both Train and Test metrics were compared.
+
+---
+
+Visualizations
+
+- ROC Curve (Train vs Test)
+- Confusion Matrix (Train & Test)
+- WordCloud
+- Spam vs Ham Distribution
+
+---
+
+Key Learnings
+
+- Text vectorization using CountVectorizer
+- Building ML pipelines
+- Evaluating classification models
+- Understanding ROC Curve and Confusion Matrix
+- Comparing train and test performance
+
+---
+
+ Future Improvements
+
+- Build and deploy a REST API using FastAPI
+- Create an endpoint to predict Spam or Ham in real time
+- Load trained model using joblib
+- Test API using Postman
+- Deploy the API on cloud platform (Render / Railway)
+
 
